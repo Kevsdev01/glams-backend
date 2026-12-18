@@ -14,7 +14,11 @@ export function iniciarRouter({ rutas, contenedor, contexto, porDefecto = '/inic
   let version = 0;
 
   const navegar = async () => {
-    const ruta = window.location.hash.slice(1) || porDefecto;
+    // "#/reservar?servicio=3" -> ruta "/reservar" y parámetros servicio=3
+    const hash = window.location.hash.slice(1);
+    const indice = hash.indexOf('?');
+    const ruta = (indice === -1 ? hash : hash.slice(0, indice)) || porDefecto;
+    const params = new URLSearchParams(indice === -1 ? '' : hash.slice(indice + 1));
     const miVersion = ++version;
 
     alCambiar?.(ruta);
@@ -29,7 +33,7 @@ export function iniciarRouter({ rutas, contenedor, contexto, porDefecto = '/inic
       } else {
         const modulo = await cargador();
         vista = el('div', { class: 'vista' });
-        await modulo.render(vista, contexto);
+        await modulo.render(vista, { ...contexto, params });
       }
     } catch (error) {
       vista = el('p', { class: 'mensaje', role: 'alert' }, error.message || 'No se pudo cargar esta sección');
@@ -40,7 +44,7 @@ export function iniciarRouter({ rutas, contenedor, contexto, porDefecto = '/inic
 
     contenedor.replaceChildren(vista);
     contenedor.removeAttribute('aria-busy');
-    contenedor.focus({ preventScroll: true }); // ayuda a lectores de pantalla y teclado
+    contenedor.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   };
 

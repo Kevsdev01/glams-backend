@@ -64,10 +64,9 @@ const tarjetaServicios = (resultado) => {
   }
 
   const total = resultado.value.data.length;
-    tarjeta.append(
+  tarjeta.append(
     el('p', { class: 'cifra' }, String(total)),
-    el('p', { class: 'cita-detalle' }, total === 1 ? 'servicio disponible' : 'servicios disponibles'),
-    el('p', {}, el('a', { href: '#/servicios' }, 'Ver servicios'))
+    el('p', { class: 'cita-detalle' }, total === 1 ? 'servicio disponible' : 'servicios disponibles')
   );
   return tarjeta;
 };
@@ -79,10 +78,17 @@ export async function render(contenedor, { usuario }) {
     api('/servicios?estado=ACTIVO'),
   ]);
 
-  contenedor.append(
-    el('p', { class: 'eyebrow' }, 'Mi espacio de bienestar'),
-    el('h1', { class: 'titulo-pagina' }, `Hola, ${usuario.nombre}`),
-    el('p', { class: 'subtitulo' }, 'Esto es lo que tienes por delante.'),
+   contenedor.append(
+    el(
+      'div',
+      { class: 'encabezado' },
+      el('p', { class: 'eyebrow' }, 'Mi espacio de bienestar'),
+      el('h1', { class: 'titulo-pagina' }, `Hola, ${usuario.nombre}`),
+      el('p', { class: 'subtitulo' }, 'Esto es lo que tienes por delante.'),
+      usuario.rol === 'CLIENTE'
+        ? el('a', { class: 'btn btn-auto', href: '#/reservar' }, 'Agendar una cita')
+        : null
+    ),
     el('div', { class: 'rejilla' }, tarjetaCitas(citas, usuario.rol), tarjetaServicios(servicios))
   );
 }

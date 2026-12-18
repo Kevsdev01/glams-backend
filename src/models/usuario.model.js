@@ -60,4 +60,21 @@ const cambiarEstado = async (id, estado) => {
   await pool.query('UPDATE usuarios SET user_estado = ? WHERE user_id = ?', [estado, id]);
 };
 
-module.exports = { crear, buscarPorCorreo, buscarPorId, listar, cambiarEstado };
+// Empleados activos con al menos un horario disponible: los únicos que un cliente puede elegir
+const listarEmpleadosReservables = async () => {
+  const [filas] = await pool.query(
+    `SELECT u.user_id, u.user_nombre, u.user_apellido
+     FROM usuarios u
+     JOIN roles r ON r.role_id = u.role_id
+     WHERE r.role_nombre = 'EMPLEADO'
+       AND u.user_estado = 'ACTIVO'
+       AND EXISTS (
+         SELECT 1 FROM disponibilidad_empleado d
+         WHERE d.empleado_id = u.user_id AND d.disp_empl_estado = 'DISPONIBLE'
+       )
+     ORDER BY u.user_nombre, u.user_apellido`
+  );
+  return filas;
+};
+
+module.exports = { crear, buscarPorCorreo, buscarPorId, listar, cambiarEstado, listarEmpleadosReservables };

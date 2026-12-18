@@ -92,3 +92,80 @@
 .servicio .btn { margin-top: auto; }
 .servicio .btn:disabled { cursor: not-allowed; 
 }
+
+.encabezado { margin-bottom: 2rem; }
+.encabezado .subtitulo { margin-bottom: 1rem; }
+
+/* Reserva paso a paso */
+.pasos { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1.25rem 0 2rem; padding: 0; list-style: none; }
+.paso-indicador { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--apagado); }
+.paso-numero {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+}
+.paso-indicador[aria-current='step'] { color: var(--rosa-oscuro); font-weight: 700; }
+.paso-indicador[aria-current='step'] .paso-numero { border-color: var(--rosa-oscuro); background: var(--rosa-oscuro); color: #fff; }
+.paso-indicador[data-hecho='true'] .paso-numero { border-color: var(--rosa-oscuro); background: var(--rosa-suave); color: var(--rosa-oscuro); }
+
+.paso-zona { outline: none; }
+.paso-zona h2 { margin-bottom: 1rem; font-size: 1.7rem; }
+
+.opciones { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  cursor: pointer;
+}
+.opcion:hover { border-color: var(--rosa); }
+.opcion:has(input:checked) { border-color: var(--rosa-oscuro); background: var(--rosa-suave); }
+.opcion:has(input:focus-visible) { outline: 3px solid var(--dorado); outline-offset: 2px; }
+.opcion input { width: 1.1rem; height: 1.1rem; accent-color: var(--rosa-oscuro); }
+.opcion-texto { display: grid; flex: 1; }
+.opcion-texto small { color: var(--apagado); }
+.opcion-precio { font-weight: 700; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--rosa-oscuro);
+  color: #fff;
+  font-weight: 700;
+}
+
+.botones-paso { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.campo-fecha { max-width: 16rem; }
+.horas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+
+.resumen-reserva {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.5rem;
+  margin: 0 0 1rem;
+  padding: 1.4rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+}
+.resumen-reserva dt { font-size: 0.88rem; color: var(--apagado); }
+.resumen-reserva dd { margin: 0; font-weight: 600; }
+.nota { font-size: 0.88rem; color: var(--apagado); }
+.exito { max-width: 34rem; }
+
+@media (max-width: 520px) {
+  .resumen-reserva { grid-template-columns: 1fr; gap: 0.1rem; }
+  .resumen-reserva dd { margin-bottom: 0.6rem; }
+}

@@ -33,5 +33,6 @@ app.use('/api/disponibilidad', require('./routes/disponibilidad.routes'));
 app.use('/api/citas', require('./routes/cita.routes'));
 app.use('/api/pagos', require('./routes/pago.routes'));
 app.use('/api/facturas', require('./routes/factura.routes'));
+app.use('/api/empleados', require('./routes/empleado.routes'));
 
 module.exports = app;

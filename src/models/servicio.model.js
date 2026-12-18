@@ -64,4 +64,5 @@ const cambiarEstado = async (id, estado) => {
   );
 };
 
+
 module.exports = { listar, obtenerPorId, crear, actualizar, cambiarEstado };

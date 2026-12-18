@@ -9,6 +9,7 @@ import { configurarMenuMovil } from '../componentes/menu-movil.js';
 const RUTAS = {
   '/inicio': () => import('../vistas/inicio.js'),
   '/servicios': () => import('../vistas/servicios.js'),
+  '/reservar': () => import('../vistas/reservar/index.js'),
 };
 
 const arrancar = async () => {

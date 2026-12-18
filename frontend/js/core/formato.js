@@ -47,3 +47,7 @@ export const formatearDuracion = (minutos) => {
 // Para buscar sin importar mayúsculas ni tildes: "Uñas" coincide con "unas"
 export const normalizar = (texto) =>
   texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+// Date -> "AAAA-MM-DD" en hora local (el formato que usan la API y los campos de fecha)
+export const aISO = (fecha) =>
+  `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;

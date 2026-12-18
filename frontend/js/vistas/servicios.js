@@ -2,7 +2,7 @@ import { api } from '../core/api.js';
 import { el } from '../core/ui.js';
 import { formatearPrecio, formatearDuracion, normalizar } from '../core/formato.js';
 
-const tarjetaServicio = (servicio) =>
+const tarjetaServicio = (servicio, puedeReservar) =>
   el(
     'article',
     { class: 'servicio' },
@@ -14,11 +14,13 @@ const tarjetaServicio = (servicio) =>
       `${formatearDuracion(servicio.port_cita_duracion_minutos)} · `,
       el('strong', {}, formatearPrecio(servicio.port_cita_precio))
     ),
-    // Se reemplazará por un enlace a la reserva en el siguiente hito
-    el('button', { class: 'btn btn-auto', type: 'button', disabled: true }, 'Reservar pronto')
+    puedeReservar
+      ? el('a', { class: 'btn btn-auto', href: `#/reservar?servicio=${servicio.port_cita_id}` }, 'Reservar')
+      : null
   );
 
-export async function render(contenedor) {
+export async function render(contenedor, { usuario }) {
+  const puedeReservar = usuario.rol === 'CLIENTE';
   const [{ data: servicios }, { data: categorias }] = await Promise.all([
     api('/servicios?estado=ACTIVO'),
     api('/categorias'),
@@ -75,7 +77,7 @@ export async function render(contenedor) {
 
   const pintar = () => {
     const resultado = filtrar();
-    lista.replaceChildren(...resultado.map(tarjetaServicio));
+        lista.replaceChildren(...resultado.map((s) => tarjetaServicio(s, puedeReservar)));
     resumen.textContent =
       resultado.length === 0
         ? 'No encontramos servicios con esos criterios.'
