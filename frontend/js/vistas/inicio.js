@@ -64,9 +64,10 @@ const tarjetaServicios = (resultado) => {
   }
 
   const total = resultado.value.data.length;
-  tarjeta.append(
+    tarjeta.append(
     el('p', { class: 'cifra' }, String(total)),
-    el('p', { class: 'cita-detalle' }, total === 1 ? 'servicio disponible' : 'servicios disponibles')
+    el('p', { class: 'cita-detalle' }, total === 1 ? 'servicio disponible' : 'servicios disponibles'),
+    el('p', {}, el('a', { href: '#/servicios' }, 'Ver servicios'))
   );
   return tarjeta;
 };

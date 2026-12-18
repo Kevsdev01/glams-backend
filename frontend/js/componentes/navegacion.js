@@ -3,7 +3,7 @@ import { el } from '../core/ui.js';
 // "pronto: true" muestra la sección como no disponible; se quita al construir la vista
 const ITEMS = [
   { ruta: '/inicio', etiqueta: 'Inicio', roles: ['CLIENTE', 'EMPLEADO', 'ADMIN'] },
-  { ruta: '/servicios', etiqueta: 'Servicios', roles: ['CLIENTE', 'ADMIN'], pronto: true },
+  { ruta: '/servicios', etiqueta: 'Servicios', roles: ['CLIENTE', 'ADMIN'] },
   { ruta: '/citas', etiqueta: 'Mis citas', roles: ['CLIENTE'], pronto: true },
 ];
 

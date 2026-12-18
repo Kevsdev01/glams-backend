@@ -8,6 +8,7 @@ import { configurarMenuMovil } from '../componentes/menu-movil.js';
 // Una línea por pantalla; se carga el archivo solo cuando se visita
 const RUTAS = {
   '/inicio': () => import('../vistas/inicio.js'),
+  '/servicios': () => import('../vistas/servicios.js'),
 };
 
 const arrancar = async () => {

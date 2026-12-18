@@ -35,3 +35,15 @@ export const ETIQUETAS_ROL = {
   EMPLEADO: 'Equipo',
   ADMIN: 'Administración',
 };
+
+// 30 -> "30 min", 60 -> "1 h", 75 -> "1 h 15 min"
+export const formatearDuracion = (minutos) => {
+  const horas = Math.floor(minutos / 60);
+  const resto = minutos % 60;
+  if (horas === 0) return `${resto} min`;
+  return resto === 0 ? `${horas} h` : `${horas} h ${resto} min`;
+};
+
+// Para buscar sin importar mayúsculas ni tildes: "Uñas" coincide con "unas"
+export const normalizar = (texto) =>
+  texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
